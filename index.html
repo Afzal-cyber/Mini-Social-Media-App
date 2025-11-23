@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mini Social Media App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="auth-box">
+    <h2>Mini Social Media</h2>
+
+    <div id="loginBox">
+        <h3>Login</h3>
+        <input type="email" id="loginEmail" placeholder="email">
+        <input type="password" id="loginPass" placeholder="password">
+        <button onclick="loginUser()">Login</button>
+        <p>No account? <span onclick="showSignup()">Signup</span></p>
+    </div>
+
+    <div id="signupBox" class="hidden">
+        <h3>Signup</h3>
+        <input type="text" id="signupName" placeholder="signupName">
+        <input type="email" id="signupEmail" placeholder="signupEmail">
+        <input type="password" id="signupPass" placeholder="signupPass">
+
+        <button onclick="signupUser()">Signup</button>
+        <p>Already have account? <span onclick="showLogin()">Login</span></p>
+    </div>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Social Feed</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h2>Social Feed</h2>
+    <span id="welcomeUser"></span>
+    <input type="text" id="searchInput" placeholder="Search..." onkeyup="searchPosts()">
+    <select id="sortSelect" onchange="sortPosts()">
+        <option value="latest">Latest</option>
+        <option value="oldest">Oldest</option>
+        <option value="liked">Most Liked</option>
+    </select>
+    <button onclick="logoutUser()">Logout</button>
+</header>
+
+<section class="create-post">
+    <textarea id="postText" placeholder="Write something..."></textarea>
+    <input type="text" id="postImg" placeholder="Image URL (optional)">
+    <button onclick="createPost()">Post</button>
+</section>
+
+
+<section id="feed"></section>
+
+<script src="app.js"></script>
+</body>
+</html>

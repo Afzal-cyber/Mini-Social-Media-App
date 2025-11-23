@@ -1,0 +1,265 @@
+:root {
+  --bg: #f5f7fb;
+  --white: #ffffff;
+  --primary: #0066ff;
+  --text: #1f1f1f;
+  --lightText: #606060;
+  --border: #e6e6e6;
+  --cardShadow: 0 4px 12px rgba(0,0,0,0.08);
+  --radius: 16px;
+  --transition: 0.2s ease-in-out;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--bg);
+  margin: 0;
+  color: var(--text);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+#authPage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.auth-box {
+  width: 360px;
+  max-width: 100%;
+  background: var(--white);
+  padding: 32px;
+  border-radius: var(--radius);
+  box-shadow: var(--cardShadow);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-box h2 {
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #fafafa;
+  font-size: 15px;
+  transition: var(--transition);
+}
+
+input:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  background: var(--primary);
+  color: white;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+button:hover {
+  background: #0052cc;
+}
+
+span {
+  color: var(--primary);
+  cursor: pointer;
+}
+
+.hidden { display: none; }
+
+#feedPageWrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#feedPage {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+header {
+  width: 100%;
+  background: var(--white);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column; 
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: var(--cardShadow);
+}
+
+header h2 {
+  font-size: 20px;
+  margin: 0;
+  text-align: center;
+}
+
+#welcomeUser {
+  font-weight: bold;
+  color: var(--primary);
+  text-align: center;
+}
+
+header input, select {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #fafafa;
+  box-sizing: border-box;
+}
+
+.create-post {
+  width: 100%;
+  background: var(--white);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: var(--cardShadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+textarea {
+  width: 100%;
+  height: 80px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #fafafa;
+  resize: none;
+}
+
+textarea:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+.post {
+  width: 100%;
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--cardShadow);
+  position: relative;
+  animation: fadeIn 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.post p {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.post small {
+  color: var(--lightText);
+}
+
+.post img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.actions {
+  display: flex;
+  gap: 15px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.like-btn, .delete-btn {
+  cursor: pointer;
+  font-size: 18px;
+  transition: var(--transition);
+}
+
+.like-btn:hover, .delete-btn:hover {
+  transform: scale(1.2);
+}
+
+.delete-btn {
+  color: red;
+  align-self: flex-end;
+}
+@media (max-width: 800px) {
+  #feedPage {
+    max-width: 100%;     
+    padding: 0 10px;
+  }
+  .post {
+    padding: 16px;     
+  }
+}
+
+@media (max-width: 400px) {
+  .post {
+    padding: 12px;     
+  }
+}
+
+@media (max-width: 800px) {
+  #feedPage, .auth-box {
+    max-width: 100%;
+  }
+  header {
+    padding: 10px;
+  }
+  .create-post, .post {
+    padding: 16px;
+  }
+  textarea {
+    height: 70px;
+  }
+}
+
+@media (max-width: 400px) {
+  .auth-box h2 {
+    font-size: 22px;
+  }
+  button, input, textarea {
+    font-size: 14px;
+  }
+}
+.comments {
+  width: 100%;       
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
